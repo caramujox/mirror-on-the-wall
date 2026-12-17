@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+---
+
+<Base lang="pt" page="home" title="Página não encontrada — Caio de Araujo Morais" description="Página não encontrada.">
+  <div class="wrap nf">
+    <PageTitle numeral="404" title="Página não encontrada">
+      <p class="sub"><em>Page not found</em></p>
+    </PageTitle>
+    <p class="label links">
+      <a class="nav-link" href="/">Voltar ao início</a> · <a class="nav-link" href="/en/">Back to home</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .nf {
+    text-align: center;
+    align-self: center;
+  }
+  .sub {
+    margin-top: var(--space-2);
+    color: var(--c-muted);
+    font-size: var(--fs-lead);
+  }
+  .links {
+    margin-bottom: var(--space-6);
+  }
+</style>

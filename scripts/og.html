@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Template das imagens Open Graph (1200×630). Gerar com: npm run og -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; src: url('../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'EB Garamond'; src: url('../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2') format('woff2'); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #181818; color: #E8E8E7;
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 56px 72px; box-sizing: border-box;
+    font-family: 'EB Garamond', serif;
+  }
+  .label { font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase; color: #A2A2A0; }
+  .mono { font-family: 'Cormorant Garamond', serif; font-size: 24px; letter-spacing: 0.18em; color: #E8E8E7; }
+  main { align-self: center; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 92px; line-height: 1; margin: 0; white-space: nowrap; }
+  .role { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+  .role::before { content: ''; width: 48px; height: 1px; background: #A2A2A0; }
+  .idx { display: flex; gap: 40px; margin-top: 56px; padding-top: 22px; border-top: 1px solid #3B3B3A; font-family: 'Cormorant Garamond', serif; font-size: 30px; }
+  .idx span span { color: #A2A2A0; font-size: 22px; margin-right: 12px; }
+  footer { display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="mono">C · A · M</div>
+  <main>
+    <h1>Caio de Araujo Morais</h1>
+    <p class="label role" id="role">Engenheiro de Software</p>
+    <div class="idx" id="idx"></div>
+  </main>
+  <footer class="label"><span>São Paulo</span><span>Java · TypeScript · AWS</span></footer>
+  <script>
+    var en = location.search.indexOf('lang=en') !== -1;
+    document.getElementById('role').textContent = en ? 'Software Engineer' : 'Engenheiro de Software';
+    var items = en ? ['Personal', 'Professional', 'Projects'] : ['Pessoal', 'Profissional', 'Projetos'];
+    var nums = ['II', 'III', 'IV'];
+    document.body.style.visibility = 'hidden';
+    Promise.all([document.fonts.load('400 92px "Cormorant Garamond"'), document.fonts.load('400 15px "EB Garamond"')])
+      .then(function () { document.body.style.visibility = 'visible'; document.title = 'ready:' + document.fonts.check('92px "Cormorant Garamond"'); });
+    document.getElementById('idx').innerHTML = items.map(function (t, i) { return '<span><span>' + nums[i] + '</span>' + t + '</span>'; }).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Personal — Caio de Araujo Morais",
+    "description": "Who Caio is away from code: São Paulo, a drawer of half-finished projects, games, sport and reading."
+  },
+  "heading": "Personal",
+  "epigraph": { "text": "Become what you must", "source": "" },
+  "intro": [
+    "I'm Caio. I live in São Paulo, I'm a software engineer, and outside working hours I'm someone who still hasn't learned how to switch his brain off.",
+    "I plan features in the shower, fix imaginary bugs in traffic, and keep a drawer full of half-finished projects. This site is, in part, my attempt to get some of them out of there.",
+    "When I'm not in front of code, I'm probably doing one of three things: playing, training or reading."
+  ],
+  "hobbiesLabel": "Away from code",
+  "hobbies": [
+    { "title": "Games", "text": "A bit of everything: RPGs and MMOs (Ragnarok has even turned into a side project), competitive online matches, single-player stories that stay with me for weeks, and strategy and puzzle games.", "favorites": [] },
+    { "title": "Sport", "text": "Weight training for consistency; table tennis and volleyball for the good side of competing with other people.", "favorites": [] },
+    { "title": "Reading", "text": "Fiction and fantasy to escape reality, tech and career books to come back to it, and philosophy to make sense of the road between them.", "favorites": [] }
+  ],
+  "favoritesLabel": "Favorites",
+  "galleryLabel": "Gallery",
+  "gallery": [
+    { "slot": "personal-wide", "ratio": "3:2", "caption": "Games", "alt": "Black and white photo — games" },
+    { "slot": "personal-left", "ratio": "4:5", "caption": "Sport", "alt": "Black and white photo — sport" },
+    { "slot": "personal-right", "ratio": "4:5", "caption": "Reading", "alt": "Black and white photo — reading" }
+  ]
+}

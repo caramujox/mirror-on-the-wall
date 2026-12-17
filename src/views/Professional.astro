@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { t, type Lang } from '../i18n/ui';
+import pt from '../content/pt/professional.json';
+import en from '../content/en/professional.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const c = lang === 'pt' ? pt : en;
+---
+
+<Base lang={lang} page="professional" title={c.meta.title} description={c.meta.description}>
+  <article class="wrap">
+    <PageTitle numeral="III" title={c.heading}>
+      <p class="headline">{c.headline}</p>
+      <p class="label location">{c.location}</p>
+    </PageTitle>
+
+    <section class="read block fade-in fade-in--d1" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="label label--ruled section-label">{c.labels.summary}</h2>
+      <p class="summary">{c.summary}</p>
+      <p class="cv">
+        <a class="cv__button label" href={c.cv.href} download>
+          {c.cv.label} <span aria-hidden="true">↓</span>
+        </a>
+      </p>
+    </section>
+
+    <section class="read block" aria-labelledby="exp-title">
+      <h2 id="exp-title" class="label label--ruled section-label">{c.labels.experience} · {c.company}</h2>
+      <ol class="timeline">
+        {
+          c.experience.map((job) => (
+            <li class="job">
+              <p class="label job__date">
+                <time>{job.start}</time> – <time>{job.end}</time>
+              </p>
+              <h3 class="display job__role">{job.role}</h3>
+              {job.team && <p class="job__team">{job.team}</p>}
+              <ul class="job__points">
+                {job.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block block--wide" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="label label--ruled section-label">{c.labels.skills}</h2>
+      <div class="skills">
+        {
+          c.skills.map((g) => (
+            <div class="skills__group">
+              <h3 class="display skills__title">{g.group}</h3>
+              <ul>
+                {g.items.map((i) => <li>{i}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="read block" aria-labelledby="edu-title">
+      <h2 id="edu-title" class="label label--ruled section-label">{c.labels.education}</h2>
+      <ul class="rows">
+        {
+          c.education.map((e) => (
+            <li class="row">
+              <div>
+                <h3 class="display row__title">{e.course}</h3>
+                <p class="row__meta">{e.institution}</p>
+              </div>
+              <p class="label row__date">{e.period}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="read block block--last" aria-labelledby="cert-title">
+      <h2 id="cert-title" class="label label--ruled section-label">{c.labels.certifications}</h2>
+      {
+        c.certifications.map((g) => (
+          <div class="cert-group">
+            <h3 class="label cert-group__title">{g.group}</h3>
+            <ul class="rows">
+              {g.items.map((i) => (
+                <li class="row">
+                  <p class="row__name">
+                    {i.url ? (
+                      <a class="text-link" href={i.url} target="_blank" rel="noopener">
+                        {i.name}
+                        <span class="visually-hidden"> {s.externalNew}</span>
+                      </a>
+                    ) : (
+                      i.name
+                    )}
+                  </p>
+                  <p class="label row__date">{i.issuer}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+  </article>
+</Base>
+
+<style>
+  .headline {
+    margin-top: var(--space-3);
+    font-size: var(--fs-lead);
+  }
+  .location {
+    margin-top: var(--space-1);
+  }
+
+  .block {
+    margin-top: var(--space-6);
+  }
+  .block--wide {
+    max-width: 880px;
+    margin-inline: auto;
+  }
+  .block--last {
+    margin-bottom: var(--space-7);
+  }
+  .section-label {
+    display: flex;
+    margin-bottom: var(--space-4);
+  }
+
+  .summary {
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+  }
+
+  .cv {
+    margin-top: var(--space-4);
+  }
+  .cv__button {
+    display: inline-flex;
+    gap: 0.8em;
+    align-items: baseline;
+    padding: 14px 22px;
+    border: 1px solid var(--c-text);
+    color: var(--c-text);
+    transition: background-color var(--t-hover), color var(--t-hover);
+  }
+  .cv__button:hover {
+    background: var(--c-text);
+    color: var(--c-bg);
+  }
+
+  /* Timeline vertical sobre um filete */
+  .timeline {
+    border-left: 1px solid var(--c-rule);
+  }
+  .job {
+    position: relative;
+    padding-left: var(--space-4);
+  }
+  .job + .job {
+    margin-top: var(--space-5);
+  }
+  .job::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 24px;
+    height: 1px;
+    background: var(--c-muted);
+  }
+  .job__role {
+    margin-top: 6px;
+    font-size: var(--fs-item);
+  }
+  .job__team {
+    margin-top: 4px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+  .job__points {
+    margin-top: var(--space-2);
+  }
+  .job__points li {
+    position: relative;
+    padding-left: 1.4em;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .job__points li + li {
+    margin-top: 0.5em;
+  }
+  .job__points li::before {
+    content: '·';
+    position: absolute;
+    left: 0.35em;
+    color: var(--c-muted);
+  }
+
+  /* Competências: grade de três grupos */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+  .skills__group {
+    border-top: 1px solid var(--c-rule);
+    padding-top: var(--space-3);
+  }
+  .skills__title {
+    font-size: 24px;
+    margin-bottom: var(--space-2);
+  }
+  .skills__group li {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  /* Linhas com filete (formação, certificações) */
+  .rows {
+    border-top: 1px solid var(--c-rule);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: 18px;
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .row__title {
+    font-size: 24px;
+  }
+  .row__meta {
+    color: var(--c-muted);
+    font-size: 17px;
+  }
+  .row__name {
+    font-size: 19px;
+  }
+  .row__date {
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .cert-group + .cert-group {
+    margin-top: var(--space-5);
+  }
+  .cert-group__title {
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 860px) {
+    .skills {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-4);
+    }
+  }
+  @media (max-width: 560px) {
+    .block {
+      margin-top: var(--space-5);
+    }
+    .job {
+      padding-left: var(--space-3);
+    }
+    .job::before {
+      width: 14px;
+    }
+    .row {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .row__date {
+      text-align: left;
+    }
+  }
+</style>

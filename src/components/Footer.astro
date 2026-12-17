@@ -1,0 +1,34 @@
+---
+import { links, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+---
+
+<footer class="site-footer wrap">
+  <p class="label">© 2026</p>
+  <nav aria-label={s.footerLinksLabel}>
+    <ul class="label">
+      <li><a class="nav-link" href={links.github} target="_blank" rel="noopener me">GitHub<span class="visually-hidden"> {s.externalNew}</span></a></li>
+      <li aria-hidden="true">·</li>
+      <li><a class="nav-link" href={links.linkedin} target="_blank" rel="noopener me">LinkedIn<span class="visually-hidden"> {s.externalNew}</span></a></li>
+    </ul>
+  </nav>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-3) var(--space-4);
+  }
+  ul {
+    display: flex;
+    gap: 0.9em;
+  }
+</style>

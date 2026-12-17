@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { photo } from '../assets/photos';
+import { routes, sections, t, type Lang } from '../i18n/ui';
+import ptHome from '../content/pt/home.json';
+import enHome from '../content/en/home.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const c = lang === 'pt' ? ptHome : enHome;
+---
+
+<Base lang={lang} page="home" title={c.meta.title} description={c.meta.description} fullscreen>
+  <div class="home wrap">
+    <div class="home__photo fade-in">
+      <Photo
+        ratio="4:5"
+        alt={c.photoAlt}
+        src={photo('home-portrait')}
+        sizes="(max-width: 860px) 80vw, 420px"
+        widths={[420, 840, 1260, 1680]}
+        eager
+        placeholderWord={s.photo}
+      />
+    </div>
+
+    <div class="home__text">
+      <h1 class="home__name display fade-in fade-in--d1">{s.name}</h1>
+      <p class="label label--ruled home__role fade-in fade-in--d1">{s.role}</p>
+
+      <nav class="index fade-in fade-in--d2" aria-label={s.sectionsLabel}>
+        <ol>
+          {
+            sections.map(({ key, numeral }) => (
+              <li>
+                <a href={routes[lang][key]} class="index__row">
+                  <span class="index__num roman" aria-hidden="true">{numeral}</span>
+                  <span class="index__name">{s.nav[key]}</span>
+                  <span class="index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: auto minmax(0, 560px);
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    column-gap: var(--space-6);
+    padding-block: var(--space-3);
+  }
+
+  /* Foto: 420px, mas encolhe em telas baixas para a página caber sem rolagem */
+  .home__photo {
+    width: min(420px, calc((100svh - 220px) * 0.8));
+    min-width: 260px;
+  }
+
+  .home__text {
+    min-width: 0;
+  }
+
+  .home__name {
+    font-size: clamp(32px, 5vw, 60px);
+    white-space: nowrap;
+    letter-spacing: 0.005em;
+    line-height: 1.05;
+  }
+
+  .home__role {
+    margin-top: var(--space-3);
+  }
+
+  .index {
+    margin-top: var(--space-5);
+  }
+
+  .index ol {
+    border-top: 1px solid var(--c-rule);
+  }
+
+  .index li {
+    border-bottom: 1px solid var(--c-rule);
+  }
+
+  .index__row {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: baseline;
+    padding-block: 18px;
+  }
+
+  .index__num {
+    font-size: 17px;
+  }
+
+  .index__name {
+    font-family: var(--f-display);
+    font-size: var(--fs-item);
+    line-height: 1.2;
+  }
+
+  .index__arrow {
+    font-family: var(--f-text);
+    font-size: 18px;
+    color: var(--c-muted);
+    transition: transform var(--t-hover), color var(--t-hover);
+  }
+
+  .index__row:hover .index__arrow,
+  .index__row:focus-visible .index__arrow {
+    transform: translateX(6px);
+    color: var(--c-text);
+  }
+
+  @media (max-width: 860px) {
+    .home {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      row-gap: var(--space-5);
+      align-content: start;
+      padding-block: var(--space-4) var(--space-5);
+    }
+    .home__photo {
+      width: min(420px, 100%);
+      min-width: 0;
+    }
+    .home__text {
+      width: min(420px, 100%);
+    }
+    .index {
+      margin-top: var(--space-4);
+    }
+  }
+</style>

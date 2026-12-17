@@ -1,0 +1,33 @@
+---
+interface Props {
+  numeral: string;
+  title: string;
+}
+const { numeral, title } = Astro.props;
+---
+
+<div class="page-title fade-in">
+  <p class="roman" aria-hidden="true">{numeral}</p>
+  <h1 class="display">{title}</h1>
+  <slot />
+</div>
+
+<style>
+  .page-title {
+    text-align: center;
+    padding-block: var(--space-6) var(--space-5);
+  }
+  .roman {
+    font-size: 20px;
+    margin-bottom: var(--space-2);
+  }
+  h1 {
+    font-size: var(--fs-title);
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 640px) {
+    .page-title {
+      padding-block: var(--space-5) var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Pessoal — Caio de Araujo Morais",
+    "description": "Quem é o Caio fora do código: São Paulo, uma gaveta de projetos pela metade, games, esporte e leitura."
+  },
+  "heading": "Pessoal",
+  "epigraph": { "text": "Become what you must", "source": "" },
+  "intro": [
+    "Sou o Caio. Moro em São Paulo, sou engenheiro de software e, fora do expediente, alguém que ainda não aprendeu a desligar a cabeça.",
+    "Planejo features no banho, resolvo bugs imaginários no trânsito e tenho uma gaveta cheia de projetos pela metade. Este site é, em parte, a minha tentativa de tirar alguns deles de lá.",
+    "Quando não estou na frente do código, provavelmente estou fazendo uma destas três coisas: jogando, treinando ou lendo."
+  ],
+  "hobbiesLabel": "Fora do código",
+  "hobbies": [
+    { "title": "Games", "text": "Jogo de tudo um pouco: RPGs e MMOs (o Ragnarok, inclusive, já virou projeto pessoal), partidas competitivas online, histórias single-player que ficam na cabeça por semanas e jogos de estratégia e puzzle.", "favorites": [] },
+    { "title": "Esporte", "text": "Musculação pela constância; tênis de mesa e vôlei pela parte boa de competir com outras pessoas.", "favorites": [] },
+    { "title": "Leitura", "text": "Ficção e fantasia para sair da realidade, tecnologia e carreira para voltar a ela, e filosofia para entender o caminho entre as duas.", "favorites": [] }
+  ],
+  "favoritesLabel": "Favoritos",
+  "galleryLabel": "Galeria",
+  "gallery": [
+    { "slot": "personal-wide", "ratio": "3:2", "caption": "Games", "alt": "Foto em preto e branco — games" },
+    { "slot": "personal-left", "ratio": "4:5", "caption": "Esporte", "alt": "Foto em preto e branco — esporte" },
+    { "slot": "personal-right", "ratio": "4:5", "caption": "Leitura", "alt": "Foto em preto e branco — leitura" }
+  ]
+}

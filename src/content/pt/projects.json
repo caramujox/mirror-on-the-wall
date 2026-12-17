@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Projetos — Caio de Araujo Morais",
+    "description": "Projetos pessoais do Caio de Araujo Morais — em construção."
+  },
+  "heading": "Projetos",
+  "intro": "Os projetos estão saindo da gaveta e sendo construídos agora. Em breve eles aparecem aqui, com código, contexto e o que aprendi no caminho. Enquanto isso, o que está em andamento fica no",
+  "githubLinkText": "GitHub",
+  "labels": { "stack": "Stack", "repo": "Repositório", "demo": "Demo", "post": "Post" },
+  "statusLabels": { "building": "Em construção", "active": "Em andamento", "done": "Concluído", "archived": "Arquivado" },
+  "projects": [
+    { "title": "Projeto em construção", "description": "", "stack": [], "status": "building", "links": {} },
+    { "title": "Projeto em construção", "description": "", "stack": [], "status": "building", "links": {} },
+    { "title": "Projeto em construção", "description": "", "stack": [], "status": "building", "links": {} }
+  ]
+}

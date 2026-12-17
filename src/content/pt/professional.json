@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Profissional — Caio de Araujo Morais",
+    "description": "Engenheiro de Software Backend (Java, TypeScript) no Itaú Unibanco: 6+ anos em sistemas financeiros críticos, arquitetura orientada a eventos, DDD e AWS."
+  },
+  "heading": "Profissional",
+  "headline": "Engenheiro de Software Backend · Java, TypeScript",
+  "location": "São Paulo, Brasil",
+  "summary": "Engenheiro de software com 6+ anos de experiência profissional (+ estágio de 1,5 ano) construindo e mantendo sistemas críticos de alto volume financeiro. Atuação sólida em arquitetura orientada a eventos, DDD e Arquitetura Hexagonal, com foco em serviços escaláveis e observáveis. Em formação contínua em Go e certificação AWS, ampliando atuação em sistemas distribuídos de larga escala.",
+  "cv": { "label": "Baixar currículo · PDF", "href": "/cv/Curriculo_Caio_Morais_PT.pdf" },
+  "labels": {
+    "summary": "Resumo",
+    "experience": "Trajetória",
+    "skills": "Competências",
+    "education": "Formação",
+    "certifications": "Certificações e cursos"
+  },
+  "company": "Itaú Unibanco",
+  "experience": [
+    {
+      "role": "Engenheiro de Software Pleno",
+      "start": "Abr 2026",
+      "end": "Atual",
+      "team": "Comunidade SE PF · Atendimento Humano — WhatsApp Itaú",
+      "points": [
+        "Atua na reformulação de arquitetura da plataforma do WhatsApp Itaú, seguindo a estratégia Strangler Fig para remover dependências de uma plataforma legada e modernizar a solução, com serviços orientados a eventos (Kafka, SQS, SNS) sobre AWS EKS e API Gateway.",
+        "Liderou a frente de histórico de conversas: com NestJS e DynamoDB, viabilizou o armazenamento e recuperação de mensagens de mídia (áudio, fotos, documentos), dando às centrais de atendimento visibilidade completa do histórico do cliente e mais assertividade na resolução de problemas.",
+        "Planejou os fluxos de mensagens Inbound (cliente→banco) e Outbound (banco→cliente) para a nova arquitetura de histórico.",
+        "Aplica DDD e Arquitetura Hexagonal para isolar domínios, com testes automatizados e práticas de observabilidade, em ritmo SCRUM."
+      ]
+    },
+    {
+      "role": "Engenheiro de Software Pleno",
+      "start": "Jun 2022",
+      "end": "Abr 2026",
+      "team": "Comunidade AGRO",
+      "points": [
+        "Arquitetou e evoluiu os sistemas de Gestão de Convênios e Operações AGRO, integrando serviços distribuídos e pipelines de dados com AWS Glue e Athena.",
+        "Implementou a formalização digital da CPR (Cédula de Produto Rural), incluindo geração e versionamento de minutas e o fluxo de assinatura, em arquitetura orientada a eventos (Kafka, SQS, SNS) com foco em processamento assíncrono e escalável.",
+        "Construiu a esteira digital de contratação de produtos AGRO em colaboração com múltiplas squads, padronizando contratos e integrações financeiras entre domínios.",
+        "Manteve serviços Java/Spring Boot em produção sobre AWS ECS e DynamoDB, com CI/CD, Terraform, CloudWatch e Datadog para confiabilidade operacional."
+      ]
+    },
+    {
+      "role": "Engenheiro de Software Júnior",
+      "start": "Jul 2020",
+      "end": "Jun 2022",
+      "team": "Time de comunicação de eventos ao cliente",
+      "points": [
+        "Atuou na implementação do Pix no Itaú, focado na comunicação de eventos ao cliente (e-mail, SMS e push) através de uma plataforma de Servicing Digital baseada em PegaSystems.",
+        "Sustentou a operação da plataforma via shell, incluindo provisionamento e recapacitação da infraestrutura on-premises.",
+        "Realizou levantamento de requisitos funcionais e não funcionais junto a stakeholders para viabilizar novas demandas e comunicações ao cliente."
+      ]
+    },
+    {
+      "role": "Estagiário de Engenharia de Software",
+      "start": "Jan 2019",
+      "end": "Jun 2020",
+      "team": "",
+      "points": [
+        "Primeiro contato profissional com arquitetura orientada a eventos, utilizando Apache Kafka.",
+        "Trabalhou com modelagem relacional de dados e desenvolvimento de procedures e scripts de banco de dados, conforme os padrões técnicos da época."
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Linguagens e frameworks", "items": ["Java", "Spring Boot", "TypeScript", "NestJS", "Python", "Go (em formação)"] },
+    { "group": "Cloud e infraestrutura", "items": ["AWS (EKS, ECS, API Gateway, DynamoDB, SQS, SNS, Glue, Athena, CloudWatch)", "Docker", "Terraform", "Apache Kafka"] },
+    { "group": "Práticas e arquitetura", "items": ["DDD", "Arquitetura Hexagonal", "Event-Driven Architecture", "CI/CD", "SCRUM", "Testes automatizados"] }
+  ],
+  "education": [
+    { "institution": "IMT Mauá — Instituto Mauá de Tecnologia", "course": "Bacharelado em Engenharia da Computação", "period": "2014–2020" },
+    { "institution": "FIAP", "course": "MBA em Full Stack Development", "period": "2022–2023" },
+    { "institution": "Liceu de Artes e Ofícios de São Paulo", "course": "Técnico em Engenharia Elétrica e Eletrônica", "period": "2010–2012" }
+  ],
+  "certifications": [
+    {
+      "group": "Em andamento",
+      "items": [
+        { "name": "AWS Certified Developer", "issuer": "AWS", "url": "" },
+        { "name": "Pós-graduação Go Expert", "issuer": "Full Cycle", "url": "" }
+      ]
+    },
+    {
+      "group": "Concluídos",
+      "items": [
+        { "name": "AWS Cloud Quest – Cloud Practitioner", "issuer": "AWS", "url": "" },
+        { "name": "Generative AI – Associate e Practitioner", "issuer": "Itaú", "url": "" },
+        { "name": "D&A Foundation – Practitioner", "issuer": "Itaú", "url": "" },
+        { "name": "Claude 101", "issuer": "Anthropic", "url": "" },
+        { "name": "Devin Foundations Badge", "issuer": "Cognition", "url": "" },
+        { "name": "Produtividade Inteligente", "issuer": "Escola Conquer", "url": "" }
+      ]
+    }
+  ]
+}

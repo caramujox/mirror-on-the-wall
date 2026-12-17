@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Projects — Caio de Araujo Morais",
+    "description": "Side projects by Caio de Araujo Morais — under construction."
+  },
+  "heading": "Projects",
+  "intro": "The projects are coming out of the drawer and being built right now. They'll show up here soon, with code, context and what I learned along the way. In the meantime, work in progress lives on",
+  "githubLinkText": "GitHub",
+  "labels": { "stack": "Stack", "repo": "Repository", "demo": "Demo", "post": "Post" },
+  "statusLabels": { "building": "Under construction", "active": "In progress", "done": "Done", "archived": "Archived" },
+  "projects": [
+    { "title": "Project under construction", "description": "", "stack": [], "status": "building", "links": {} },
+    { "title": "Project under construction", "description": "", "stack": [], "status": "building", "links": {} },
+    { "title": "Project under construction", "description": "", "stack": [], "status": "building", "links": {} }
+  ]
+}
