@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { links, t, type Lang } from '../i18n/ui';
+import pt from '../content/pt/projects.json';
+import en from '../content/en/projects.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const c = lang === 'pt' ? pt : en;
+const statusLabels = c.statusLabels as Record<string, string>;
+---
+
+<Base lang={lang} page="projects" title={c.meta.title} description={c.meta.description}>
+  <article class="wrap">
+    <PageTitle numeral="IV" title={c.heading} />
+
+    <p class="read intro fade-in fade-in--d1">
+      {c.intro}{' '}
+      <a class="text-link" href={links.github} target="_blank" rel="noopener">{c.githubLinkText}<span class="visually-hidden"> {s.externalNew}</span></a>.
+    </p>
+
+    <ol class="read projects fade-in fade-in--d2">
+      {
+        c.projects.map((p, i) => (
+          <ProjectCard
+            project={p}
+            number={String(i + 1).padStart(2, '0')}
+            statusLabel={statusLabels[p.status] ?? p.status}
+            labels={c.labels}
+            externalNew={s.externalNew}
+          />
+        ))
+      }
+    </ol>
+  </article>
+</Base>
+
+<style>
+  .intro {
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    text-align: center;
+  }
+  .projects {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-7);
+    border-top: 1px solid var(--c-rule);
+  }
+</style>

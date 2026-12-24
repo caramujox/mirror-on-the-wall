@@ -1,0 +1,145 @@
+---
+import { routes, sections, t, type Lang, type PageKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+
+const { lang, page } = Astro.props;
+const s = t(lang);
+const showNav = page !== 'home';
+---
+
+<header class="site-header wrap">
+  <a class="monogram nav-link" href={routes[lang].home} aria-label={s.monogramLabel}>
+    <span aria-hidden="true">C · A · M</span>
+  </a>
+
+  <div class="site-header__right">
+    {
+      showNav && (
+        <nav class="site-nav" aria-label={s.sectionsLabel}>
+          <ul>
+            {sections.map(({ key }) => (
+              <li>
+                <a class="label nav-link" href={routes[lang][key]} aria-current={key === page ? 'page' : undefined}>
+                  {s.nav[key]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <div class="site-tools">
+      <nav class="lang-switch label" aria-label={s.langLabel}>
+        <a class="nav-link" href={routes.pt[page]} hreflang="pt-BR" lang="pt-BR" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a>
+        <span aria-hidden="true">·</span>
+        <a class="nav-link" href={routes.en[page]} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      </nav>
+
+      <button class="theme-toggle label nav-link" type="button" data-theme-toggle>
+        <span class="theme-toggle__to-dark">{s.themeToDark}</span>
+        <span class="theme-toggle__to-light">{s.themeToLight}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  // Liga a transição de cor só depois do carregamento (sem animar o tema inicial).
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  .monogram {
+    font-family: var(--f-display);
+    font-size: 19px;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+    color: var(--c-text);
+  }
+
+  .site-header__right {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-5);
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .site-tools {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 0.6em;
+    letter-spacing: var(--track-label);
+  }
+  .lang-switch span {
+    letter-spacing: 0;
+  }
+
+  .theme-toggle {
+    white-space: nowrap;
+  }
+  .theme-toggle__to-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle__to-dark {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle__to-light {
+    display: inline;
+  }
+
+  @media (max-width: 860px) {
+    .site-header {
+      flex-wrap: wrap;
+      padding-block: var(--space-3) var(--space-2);
+    }
+    .site-header__right {
+      display: contents;
+    }
+    .site-tools {
+      gap: var(--space-3);
+    }
+    .site-nav {
+      order: 3;
+      width: 100%;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--c-rule);
+    }
+    .site-nav ul {
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+  }
+</style>

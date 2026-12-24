@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Professional — Caio de Araujo Morais",
+    "description": "Backend Software Engineer (Java, TypeScript) at Itaú Unibanco: 6+ years on critical financial systems, event-driven architecture, DDD and AWS."
+  },
+  "heading": "Professional",
+  "headline": "Backend Software Engineer · Java, TypeScript",
+  "location": "São Paulo, Brazil",
+  "summary": "Backend software engineer with 6+ years of professional experience (+ 1.5-year internship) building and maintaining critical, high-volume financial systems. Strong track record in event-driven architecture, DDD, and Hexagonal Architecture, with a focus on scalable, observable services. Currently expanding into Go and pursuing AWS certification to deepen large-scale distributed systems expertise.",
+  "cv": { "label": "Download résumé · PDF", "href": "/cv/Resume_Caio_Morais_EN.pdf" },
+  "labels": {
+    "summary": "Summary",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "certifications": "Certifications & courses"
+  },
+  "company": "Itaú Unibanco",
+  "experience": [
+    {
+      "role": "Software Engineer (Mid-level)",
+      "start": "Apr 2026",
+      "end": "Present",
+      "team": "SE PF Community · Human Support — WhatsApp Itaú",
+      "points": [
+        "Working on the architecture overhaul of the WhatsApp Itaú platform, following the Strangler Fig strategy to remove dependencies on a legacy platform and modernize the solution, with event-driven services (Kafka, SQS, SNS) on AWS EKS and API Gateway.",
+        "Led the conversation history workstream: using NestJS and DynamoDB, enabled storage and retrieval of media messages (audio, photos, documents), giving support teams full visibility into customer conversation history and improving issue resolution accuracy.",
+        "Planned the inbound (customer→bank) and outbound (bank→customer) message flows for the new history architecture.",
+        "Applies DDD and Hexagonal Architecture to isolate domains, with automated testing and observability practices, in a Scrum team."
+      ]
+    },
+    {
+      "role": "Software Engineer (Mid-level)",
+      "start": "Jun 2022",
+      "end": "Apr 2026",
+      "team": "AGRO Community",
+      "points": [
+        "Architected and evolved the AGRO Agreement Management and Operations systems, integrating distributed services and data pipelines with AWS Glue and Athena.",
+        "Delivered end-to-end digital formalization of CPR (Rural Product Note), including minute generation/versioning and the signature flow, on an event-driven architecture (Kafka, SQS, SNS) built for asynchronous, scalable processing.",
+        "Built the digital contracting pipeline for AGRO products in collaboration with multiple cross-functional squads, standardizing contracts and financial integrations across domains.",
+        "Owned Java/Spring Boot production services on AWS ECS and DynamoDB, with CI/CD, Terraform, CloudWatch, and Datadog for operational reliability."
+      ]
+    },
+    {
+      "role": "Software Engineer (Junior)",
+      "start": "Jul 2020",
+      "end": "Jun 2022",
+      "team": "Customer event communication team",
+      "points": [
+        "Worked on the implementation of Pix (Brazil's instant payment system) at Itaú, focused on customer event communication (email, SMS, and push) through a Digital Servicing platform built on PegaSystems.",
+        "Supported platform operations via shell, including provisioning and resizing of the on-premises infrastructure.",
+        "Gathered functional and non-functional requirements with stakeholders to enable new demands and customer communications."
+      ]
+    },
+    {
+      "role": "Software Engineering Intern",
+      "start": "Jan 2019",
+      "end": "Jun 2020",
+      "team": "",
+      "points": [
+        "First professional exposure to event-driven architecture, using Apache Kafka.",
+        "Worked with relational data modeling and development of database procedures and scripts, following the technical standards of the time."
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Languages & frameworks", "items": ["Java", "Spring Boot", "TypeScript", "NestJS", "Python", "Go (in progress)"] },
+    { "group": "Cloud & infrastructure", "items": ["AWS (EKS, ECS, API Gateway, DynamoDB, SQS, SNS, Glue, Athena, CloudWatch)", "Docker", "Terraform", "Apache Kafka"] },
+    { "group": "Practices & architecture", "items": ["DDD", "Hexagonal Architecture", "Event-Driven Architecture", "CI/CD", "Scrum", "Automated testing"] }
+  ],
+  "education": [
+    { "institution": "IMT Mauá — Instituto Mauá de Tecnologia", "course": "B.Eng. in Computer Engineering", "period": "2014–2020" },
+    { "institution": "FIAP", "course": "MBA in Full Stack Development", "period": "2022–2023" },
+    { "institution": "Liceu de Artes e Ofícios de São Paulo", "course": "Technical Degree, Electrical & Electronics Engineering", "period": "2010–2012" }
+  ],
+  "certifications": [
+    {
+      "group": "In progress",
+      "items": [
+        { "name": "AWS Certified Developer", "issuer": "AWS", "url": "" },
+        { "name": "Go Expert Postgraduate Program", "issuer": "Full Cycle", "url": "" }
+      ]
+    },
+    {
+      "group": "Completed",
+      "items": [
+        { "name": "AWS Cloud Quest – Cloud Practitioner", "issuer": "AWS", "url": "" },
+        { "name": "Generative AI – Associate & Practitioner", "issuer": "Itaú", "url": "" },
+        { "name": "D&A Foundation – Practitioner", "issuer": "Itaú", "url": "" },
+        { "name": "Claude 101", "issuer": "Anthropic", "url": "" },
+        { "name": "Devin Foundations Badge", "issuer": "Cognition", "url": "" },
+        { "name": "Produtividade Inteligente", "issuer": "Escola Conquer", "url": "" }
+      ]
+    }
+  ]
+}

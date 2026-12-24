@@ -1,0 +1,89 @@
+---
+// Fontes self-hosted: só as 2 famílias, só os pesos usados, só o subset latino.
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/eb-garamond/latin-400.css';
+import '@fontsource/eb-garamond/latin-500.css';
+import '@fontsource/eb-garamond/latin-400-italic.css';
+import '../styles/global.css';
+
+import ThemeScript from '../components/ThemeScript.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { htmlLang, ogLocale, routes, t, type Lang, type PageKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+  /** Front page: layout de tela única. */
+  fullscreen?: boolean;
+}
+
+const { lang, page, title, description, fullscreen = false } = Astro.props;
+const s = t(lang);
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(routes[lang][page], site).href;
+const alternates = {
+  pt: new URL(routes.pt[page], site).href,
+  en: new URL(routes.en[page], site).href,
+};
+const ogImage = new URL(`/og-${lang}.png`, site).href;
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={s.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={alternates.pt} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="x-default" href={alternates.pt} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={page === 'home' ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={s.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[lang === 'pt' ? 'en' : 'pt']} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${s.name} — ${s.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class:list={[{ 'is-fullscreen': fullscreen }]}>
+    <a class="skip-link" href="#main">{s.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style>
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>
